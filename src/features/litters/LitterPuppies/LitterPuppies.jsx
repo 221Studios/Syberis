@@ -29,6 +29,10 @@ function statusLabelForPuppy(puppy) {
     return puppy.sex === "female" ? "Zarezerwowana" : "Zarezerwowany";
   }
 
+  if (puppy.status === "sold") {
+    return puppy.sex === "female" ? "Sprzedana" : "Sprzedany";
+  }
+
   return STATUS_LABEL[puppy.status];
 }
 

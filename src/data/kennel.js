@@ -164,7 +164,7 @@ export const LITTERS = [
         slug: "cora",
         name: "Cora",
         sex: "female",
-        status: "reserved",
+        status: "sold",
         photo: PUPPY_PLACEHOLDER,
       },
       {

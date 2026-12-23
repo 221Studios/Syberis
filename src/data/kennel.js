@@ -448,6 +448,7 @@ export function countByStatus(puppies, status) {
 export function mutedPhoto(src) {
   if (!src || typeof src !== "string") return src;
   if (src.includes("-muted.")) return src;
+  if (src === PUPPY_PLACEHOLDER) return src;
   return src.replace(/(\.[a-z0-9]+)$/i, "-muted$1");
 }
 

@@ -196,9 +196,7 @@ export default function FooterExplosion({ footerRef, lenis }) {
         particles.forEach((particle) => particle.update());
         animationId = requestAnimationFrame(animate);
 
-        if (
-          particles.every((particle) => particle.y > fallDistance)
-        ) {
+        if (particles.every((particle) => particle.y > fallDistance)) {
           cancelAnimationFrame(animationId);
           setExploded(false);
           particleRefs.current = [];

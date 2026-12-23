@@ -144,8 +144,7 @@ export default function Showreel() {
         showreelTrigger = ScrollTrigger.create({
           trigger: section,
           start: "top top",
-          end: () =>
-            `+=${window.innerHeight * SHOWREEL_SCROLL_DISTANCE}`,
+          end: () => `+=${window.innerHeight * SHOWREEL_SCROLL_DISTANCE}`,
           pin: true,
           pinSpacing: true,
           invalidateOnRefresh: true,

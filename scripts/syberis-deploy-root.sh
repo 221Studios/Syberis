@@ -41,6 +41,8 @@ if [[ ! -f "$APP_DIR/Dockerfile" ]]; then
 fi
 
 cd "$APP_DIR"
+echo "Removing Docker build cache to free space before production build..."
+"$DOCKER" builder prune --all --force
 echo "Building $IMAGE from $APP_DIR (DOCKER_HOST=$DOCKER_HOST)..."
 "$DOCKER" build -t "$IMAGE" .
 

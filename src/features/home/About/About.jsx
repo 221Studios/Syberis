@@ -5,8 +5,9 @@ import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import Button from "@/shared/ui/Button/Button";
 import Copy from "@/shared/ui/Copy/Copy";
-import { PARENTS, litterSlug } from "@/data/kennel";
+import { CONTACT, PARENTS } from "@/data/kennel";
 
 import "./About.css";
 
@@ -83,18 +84,14 @@ export default function About({ litter }) {
                     ich dostępność i umów wizytę telefonicznie lub przez SMS.
                     {litter?.handoverLabel && ` ${litter.handoverLabel}.`}
                   </p>
-                  <div className="about-services-links">
-                    {litter ? (
-                      <Link href={`/mioty/${litterSlug(litter)}`}>
-                        Zobacz aktualny miot {litter.letter}
-                      </Link>
-                    ) : (
-                      <Link href="/kontakt">Zapytaj o kolejny miot</Link>
-                    )}
-                    <Link href="/rodzice">Poznaj rodziców</Link>
-                    <Link href="/kontakt">Umów wizytę</Link>
-                    <Link href="/husky-syberyjski">Poznaj rasę</Link>
-                  </div>
+                  <Button
+                    href={CONTACT.olx}
+                    className="about-olx-button"
+                    target="_blank"
+                    rel="noreferrer noopener"
+                  >
+                    Zobacz szczeniaka na OLX
+                  </Button>
                 </section>
               </div>
             </div>

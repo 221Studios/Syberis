@@ -384,6 +384,19 @@ export default function Deck({ slides, counterPrefix = "NR", hint }) {
               <div className="deck-slide-title-block">
                 <p className="subheader">{slide.kicker}</p>
                 <DeckTitle href={slide.href} title={slide.title} />
+                {slide.olxHref && (
+                  <a
+                    className="deck-olx-link"
+                    href={slide.olxHref}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    aria-label="Profil sprzedawcy Syberis na OLX, otwiera się w nowej karcie"
+                  >
+                    <span className="deck-olx-mark" aria-hidden="true">
+                      OLX
+                    </span>
+                  </a>
+                )}
                 {slide.description && (
                   <p className="lg deck-slide-description">
                     {slide.description}

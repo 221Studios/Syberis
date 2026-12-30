@@ -22,6 +22,7 @@
 
 .menu-backdrop--open {
   pointer-events: auto;
+  touch-action: none;
 }
 
 .menu {

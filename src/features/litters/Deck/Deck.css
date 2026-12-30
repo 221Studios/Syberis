@@ -116,6 +116,27 @@
   transform-style: preserve-3d;
 }
 
+.deck-olx-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  pointer-events: auto;
+}
+
+.deck-olx-mark {
+  display: inline-block;
+  padding: 0.12rem 0.32rem 0.16rem;
+  border-radius: 0.2rem;
+  background: var(--base-300);
+  color: var(--base-500);
+  font-family: "DMMono";
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.1em;
+  line-height: 1;
+}
+
 @media (min-width: 1000px) {
   .deck-slide-title-block {
     /* Extra ~10% title-height so kicker and "MIOT X" overlap less */

@@ -34,6 +34,11 @@ body {
   overflow-x: clip;
 }
 
+html:has(.menu--open),
+body:has(.menu--open) {
+  overflow: hidden;
+}
+
 html:has(.preloader) {
   overflow: hidden;
 }

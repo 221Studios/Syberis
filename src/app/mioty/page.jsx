@@ -1,6 +1,7 @@
 import Deck from "@/features/litters/Deck/Deck";
 import {
   LITTERS,
+  CONTACT,
   countByStatus,
   formatDate,
   getParent,
@@ -31,6 +32,7 @@ function litterSlide(litter) {
     kicker: isCurrent ? "Aktualny miot" : "Miot zakończony",
     title: litterTitle(litter.letter),
     href: `/mioty/${litterSlug(litter)}`,
+    olxHref: litter.letter === "C" ? CONTACT.olx : null,
     footnote: `${sire.name} × ${dam.name}`,
     tags: [
       `${litter.puppies.length} szczeniąt`,

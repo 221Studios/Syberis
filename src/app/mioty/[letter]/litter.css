@@ -304,13 +304,27 @@
 }
 
 @media (max-width: 999px) {
+  .litter-hero {
+    min-height: 0;
+  }
+
+  .litter-hero .container {
+    height: auto;
+  }
+
+  .litter-hero .report-hero-image {
+    display: none;
+  }
+
   .litter-hero-titles {
     gap: 0.05rem;
   }
 
   .litter-hero .report-hero-grid {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: 42svh auto;
+    grid-template-rows: auto;
+    height: auto;
+    min-height: 0;
   }
 
   .litter-hero-main {

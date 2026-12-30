@@ -220,6 +220,7 @@ export function createImagePlane(
   plane.rotation.y = rotationY;
 
   plane.userData.basePosition = { x, y, z };
+  plane.userData.imageSrc = image.src;
   plane.userData.baseRotation = { x: rotationX, y: rotationY, z: 0 };
   plane.userData.parallaxFactor = Math.random() * 0.5 + 0.5;
   plane.userData.randomOffset = {

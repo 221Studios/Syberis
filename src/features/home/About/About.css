@@ -65,17 +65,25 @@
   line-height: 1.08;
 }
 
-.about-services-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem 1rem;
-  margin-top: 0.85rem;
-  font: 1.2rem "Bellefair";
+.about-olx-button {
+  --button-bg: var(--base-500);
+  --button-fg: var(--base-100);
+  --button-hover-bg: var(--base-300);
+  --button-hover-fg: var(--base-500);
+  margin-top: 1rem;
 }
 
-.about-services-links a {
-  color: inherit;
-  text-underline-offset: 0.2em;
+.about-services-copy .about-olx-button .button__label,
+.about-services-copy .about-olx-button .button__icon {
+  min-height: 3.75rem;
+}
+
+.about-services-copy .about-olx-button .button__label {
+  padding: 0 1.5rem;
+}
+
+.about-services-copy .about-olx-button .button__label p {
+  font-size: clamp(0.9rem, 1.2vw, 1.1rem);
 }
 
 .about-services-right {

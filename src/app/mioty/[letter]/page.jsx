@@ -6,6 +6,7 @@ import Button from "@/shared/ui/Button/Button";
 import Copy from "@/shared/ui/Copy/Copy";
 import {
   LITTERS,
+  CONTACT,
   getLitter,
   getParent,
   litterSlug,
@@ -30,7 +31,11 @@ export async function generateMetadata({ params }) {
   return {
     alternates: { canonical: `/mioty/${litterSlug(litter)}` },
     title: `${litterTitle(litter.letter)} białych husky – ${dam.name} i ${sire.name} | Syberis`,
-    description: litter.intro,
+    description: litterSummary(
+      litter,
+      dam,
+      litter.puppies.filter((puppy) => puppy.status === "free").length,
+    ),
   };
 }
 
@@ -38,6 +43,23 @@ const LITTER_STATUS = {
   current: "Aktualny miot",
   finished: "Miot zakończony",
 };
+
+const DAM_GENITIVE = { Mia: "Mii", Kaja: "Kai" };
+
+function puppyCountLabel(count) {
+  if (count === 1) return "szczenię";
+  if (count % 100 < 12 || count % 100 > 14) {
+    if (count % 10 >= 2 && count % 10 <= 4) return "szczenięta";
+  }
+  return "szczeniąt";
+}
+
+function litterSummary(litter, dam, freeCount) {
+  const mother = DAM_GENITIVE[dam.name] ?? dam.name;
+  const count = litter.puppies.length;
+  const availability = freeCount ? `${freeCount} dostępne` : "brak dostępnych";
+  return `Miot ${litter.letter} po ${mother}: ${count} ${puppyCountLabel(count)}, ${availability}.`;
+}
 
 export default async function LitterPage({ params }) {
   const { letter } = await params;
@@ -48,11 +70,7 @@ export default async function LitterPage({ params }) {
   const dam = getParent(litter.damSlug);
   const isCurrent = litter.status === "current";
   const freeCount = litter.puppies.filter((p) => p.status === "free").length;
-  const availabilityLine = isCurrent
-    ? freeCount
-      ? `${freeCount} z ${litter.puppies.length} wolnych`
-      : "Brak wolnych szczeniąt"
-    : "Wszystkie w nowych domach";
+  const summary = litterSummary(litter, dam, freeCount);
 
   return (
     <main className={`litter-page${isCurrent ? "" : " litter-page--finished"}`}>
@@ -79,17 +97,8 @@ export default async function LitterPage({ params }) {
 
                 <div className="litter-hero-body">
                   <Copy splitType="words" delay={0.65} animateOnScroll={false}>
-                    <p className="litter-hero-intro">{litter.intro}</p>
+                    <p className="litter-hero-intro">{summary}</p>
                   </Copy>
-
-                  <p className="mono sm litter-hero-availability">
-                    [ {availabilityLine}
-                    {isCurrent && litter.handoverLabel
-                      ? ` · ${litter.handoverLabel}`
-                      : ""}{" "}
-                    ]
-                  </p>
-
                   <div className="litter-parents">
                     <p className="mono sm litter-parents-label">
                       Rodzice miotu
@@ -168,6 +177,15 @@ export default async function LitterPage({ params }) {
                 <Button href="/kontakt">Zapytaj o szczeniaka</Button>
                 <Button href="/mioty" variant="no-icon" theme="dark">
                   Wszystkie mioty
+                </Button>
+                <Button
+                  href={CONTACT.olx}
+                  variant="no-icon"
+                  theme="dark"
+                  target="_blank"
+                  rel="noreferrer noopener"
+                >
+                  OLX
                 </Button>
               </>
             ) : (

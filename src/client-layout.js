@@ -22,29 +22,18 @@ const LENIS_EASING = (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t));
 const LENIS_SHARED = {
   easing: LENIS_EASING,
   direction: "vertical",
-  gestureDirection: "vertical",
-  smooth: true,
+  gestureOrientation: "vertical",
   infinite: false,
   wheelMultiplier: 1,
   orientation: "vertical",
   smoothWheel: true,
 };
 
-const LENIS_MOBILE = {
-  ...LENIS_SHARED,
-  // Native touch scroll — Lenis smoothTouch/syncTouch feels like fighting the page.
-  duration: 0.7,
-  smoothTouch: false,
-  syncTouch: false,
-  touchMultiplier: 2,
-  lerp: 0.12,
-};
-
 const LENIS_DESKTOP = {
   ...LENIS_SHARED,
   duration: 1.2,
-  smoothTouch: false,
-  syncTouch: true,
+  // Touch input stays native even before the viewport breakpoint is read.
+  syncTouch: false,
   touchMultiplier: 2,
   lerp: 0.1,
 };
@@ -57,7 +46,11 @@ function LenisScrollSync() {
 
   useEffect(() => {
     if (!lenis) return;
-    const onScroll = () => ScrollTrigger.update();
+    const onScroll = () => {
+      // ScrollTrigger already listens to native scroll events. Lenis should
+      // only drive it while Lenis is animating a non-native scroll.
+      if (lenis.isScrolling !== "native") ScrollTrigger.update();
+    };
     lenis.on("scroll", onScroll);
     return () => lenis.off("scroll", onScroll);
   }, [lenis]);
@@ -80,33 +73,41 @@ function LenisScrollSync() {
 export default function ClientLayout({ children }) {
   const pathname = usePathname();
 
-  const [isMobile, setIsMobile] = useState(false);
+  // Start native so touch devices never mount Lenis's non-passive touchmove
+  // listener before the viewport breakpoint is available.
+  const [isMobile, setIsMobile] = useState(true);
 
   useEffect(() => {
-    const handleResize = () =>
-      setIsMobile(window.innerWidth <= MOBILE_BREAKPOINT);
-    handleResize();
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
+    const mediaQuery = window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT}px)`);
+    const updateScrollMode = () => setIsMobile(mediaQuery.matches);
+    updateScrollMode();
+    mediaQuery.addEventListener("change", updateScrollMode);
+    return () => mediaQuery.removeEventListener("change", updateScrollMode);
   }, []);
 
-  const lenisOptions = isMobile ? LENIS_MOBILE : LENIS_DESKTOP;
   const showFooter =
     !FOOTER_EXCLUDED_EXACT.includes(pathname) &&
     !FOOTER_EXCLUDED_PREFIXES.some((prefix) => pathname.startsWith(prefix));
+  const page = (
+    <div className="page">
+      <Menu />
+      <div className="page-wrapper">
+        {children}
+        {showFooter && <Footer />}
+      </div>
+    </div>
+  );
 
   return (
     <TransitionProvider>
-      <ReactLenis root options={lenisOptions}>
-        <LenisScrollSync />
-        <div className="page">
-          <Menu />
-          <div className="page-wrapper">
-            {children}
-            {showFooter && <Footer />}
-          </div>
-        </div>
-      </ReactLenis>
+      {isMobile ? (
+        page
+      ) : (
+        <ReactLenis root options={LENIS_DESKTOP}>
+          <LenisScrollSync />
+          {page}
+        </ReactLenis>
+      )}
     </TransitionProvider>
   );
 }

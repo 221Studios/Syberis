@@ -73,6 +73,7 @@ echo "Starting $NAME on 127.0.0.1:3000..."
 "$DOCKER" run -d \
   --name "$NAME" \
   --restart unless-stopped \
+  --network syberis-net \
   -p 127.0.0.1:3000:3000 \
   "$IMAGE"
 

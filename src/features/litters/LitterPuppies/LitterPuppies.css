@@ -202,9 +202,9 @@
     --avatar-hover: 100%;
     flex-direction: column-reverse;
     justify-content: flex-end;
-    gap: 1.1rem;
+    gap: 0.35rem;
     min-height: 72svh;
-    padding: 3.25rem 0.85rem 2.5rem;
+    padding: 2rem 0 1.5rem;
   }
 
   .litter-puppies-avatars {
@@ -212,17 +212,17 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     justify-content: stretch;
     align-items: stretch;
-    width: min(100%, 23rem);
+    width: 100%;
     max-width: 100%;
     height: auto;
-    gap: 0.45rem;
+    gap: 0.25rem;
   }
 
   .litter-puppies-avatar {
     width: 100%;
     height: auto;
     aspect-ratio: 1;
-    padding: 3px;
+    padding: 0;
     transition:
       opacity 0.35s ease,
       transform 0.35s ease;
@@ -233,6 +233,22 @@
     transform: scale(1.025);
   }
 
+  .litter-puppies-avatar img {
+    object-position: center;
+  }
+
+  .litter-puppies-avatar.is-sold img {
+    filter: grayscale(1);
+  }
+
+  .litter-puppies-avatar-label {
+    right: 0;
+    left: 0;
+    bottom: 0.75rem;
+    display: block;
+    text-align: center;
+  }
+
   .litter-puppies-avatar.is-sold,
   .litter-puppies-avatar.is-sold:hover,
   .litter-puppies-avatar.is-sold.is-active {
@@ -241,7 +257,7 @@
   }
 
   .litter-puppies-names {
-    height: calc(2.85rem * 0.9);
+    display: none;
   }
 
   .litter-puppies-name {
@@ -266,7 +282,7 @@
 
   .litter-puppies-detail {
     min-height: 0;
-    gap: 0.65rem;
+    gap: 0.35rem;
     opacity: 1;
   }
 
@@ -290,16 +306,16 @@
 
 @media (max-width: 480px) {
   .litter-puppies {
-    padding: 2.5rem 0.65rem 2rem;
+    padding: 1.75rem 0 1.25rem;
   }
 
   .litter-puppies-avatars {
-    width: min(100%, 20.5rem);
-    gap: 0.4rem;
+    width: 100%;
+    gap: 0.2rem;
   }
 
   .litter-puppies-detail-name {
-    font-size: clamp(2.1rem, 12vw, 3rem);
+    font-size: clamp(2.3rem, 12.5vw, 3.2rem);
   }
 
   .litter-puppies-detail-copy {

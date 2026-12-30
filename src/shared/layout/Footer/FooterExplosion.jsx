@@ -175,7 +175,7 @@ export default function FooterExplosion({ footerRef, lenis }) {
         resetExplosion();
       };
     },
-    { scope: footerRef, dependencies: [lenis, pathname] },
+    { dependencies: [lenis, pathname] },
   );
 
   useGSAP(
@@ -207,7 +207,7 @@ export default function FooterExplosion({ footerRef, lenis }) {
 
       return () => cancelAnimationFrame(animationId);
     },
-    { dependencies: [exploded], scope: explosionContainerRef },
+    { dependencies: [exploded] },
   );
 
   return (

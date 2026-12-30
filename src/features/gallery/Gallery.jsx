@@ -220,7 +220,8 @@ export default function CatalogPage() {
     function catalogOnClick(event) {
       const bounds = catalogCanvas.getBoundingClientRect();
       catalogPointer.x = ((event.clientX - bounds.left) / bounds.width) * 2 - 1;
-      catalogPointer.y = -((event.clientY - bounds.top) / bounds.height) * 2 + 1;
+      catalogPointer.y =
+        -((event.clientY - bounds.top) / bounds.height) * 2 + 1;
       catalogRaycaster.setFromCamera(catalogPointer, catalogCamera);
 
       const [hit] = catalogRaycaster.intersectObjects(catalogPlanes, false);
@@ -362,13 +363,13 @@ export default function CatalogPage() {
     const gallery = document.querySelector(".catalog-mobile-grid");
     if (!gallery) return;
 
-    const cards = [
-      ...gallery.querySelectorAll(".catalog-mobile-card"),
-    ].map((card) => ({
-      image: card.querySelector("img"),
-      current: 0,
-      target: 0,
-    }));
+    const cards = [...gallery.querySelectorAll(".catalog-mobile-card")].map(
+      (card) => ({
+        image: card.querySelector("img"),
+        current: 0,
+        target: 0,
+      }),
+    );
     let frame = null;
 
     function animateParallax() {
@@ -465,8 +466,7 @@ export default function CatalogPage() {
             aria-modal="true"
             aria-label="Podgląd zdjęcia"
             onClick={(event) => {
-              if (event.target === event.currentTarget)
-                setLightboxPhoto(null);
+              if (event.target === event.currentTarget) setLightboxPhoto(null);
             }}
           >
             <button
